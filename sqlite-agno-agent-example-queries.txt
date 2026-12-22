@@ -1,0 +1,22 @@
+Here are 10 example queries you can test in the **Agent Chat** tab of your Streamlit app (mapped to `insert_record`, `retrieve_records`, and `query_sql` in `db_tools.py`):
+
+1. **Insert a basic note:**
+`Insert a note titled "RAGAS Benchmark" with content "Context precision 1.00 and faithfulness 0.83" in category "evaluation".`
+2. **Insert with default category:**
+`Add a note titled "Meeting Follow-up" saying "Confirm demo slot for Friday."`
+3. **Retrieve all recent notes:**
+`Retrieve the latest 10 notes from the database.`
+4. **Retrieve by category:**
+`Show all notes in the "evaluation" category.`
+5. **Retrieve by keyword:**
+`Search notes for "RAGAS" and summarize what you find.`
+6. **Retrieve a specific record by ID:**
+`Retrieve note number 1.`
+7. **Count rows with SQL:**
+`Run a SQL query to count how many notes exist in each category.`
+8. **Inspect table schema:**
+`Use query_sql with PRAGMA table_info(notes) to show the columns of the notes table.`
+9. **Date-filtered SQL query:**
+`Query the notes table for records created today and list their IDs and titles.`
+10. **Multi-step insert + verify:**
+`Insert a note titled "LanceDB Chunking" with content "AST-based Python chunking improved recall" in category "rag", then retrieve all notes in "rag" to confirm.`
