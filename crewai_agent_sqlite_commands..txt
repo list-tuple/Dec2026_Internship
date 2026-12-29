@@ -1,0 +1,48 @@
+Run these in interactive mode (`python main.py`). If you've already run the demo, `employees` exists with Asha, Ravi and Meera, so skip the create step.
+
+**Create the table (only once)**
+```
+Create a table employees with id integer primary key, name text not null, department text, salary real
+```
+
+**Insert**
+```
+Add Kiran to employees in Marketing with a salary of 72000
+Insert these employees: Divya (HR, 65000), Arjun (Engineering, 98000), Sana (Sales, 88000)
+Add Vikram to the Finance department with a salary of 91000
+```
+
+**Update**
+```
+Set Kiran's salary to 78000
+Move Sana from Sales to Marketing
+Change the department to Operations for everyone currently in HR
+```
+
+**Query**
+```
+Show all employees
+Who has the highest salary?
+List Engineering employees earning more than 100000
+How many employees are in each department?
+What is the total and average salary by department?
+Show the top 3 earners
+Which employees have names starting with A?
+Describe the employees table
+```
+
+**Multi-step (uses more than one agent)**
+```
+Add Neha in Engineering with salary 110000, then show the Engineering average salary
+Create a table departments with name text unique and location text, add Engineering in Hyderabad and Sales in Mumbai, then show each employee with their department location
+```
+
+**Truncate (asks for your approval)**
+```
+Empty the departments table
+```
+When prompted, type `departments` to confirm. Anything else cancels.
+
+**These won't work, by design**
+- `Delete Ravi` or `Drop the employees table`: there are no tools for either.
+- `Give everyone earning under 80000 a 10% raise`: updates only set fixed values and match exact values, so ranges and calculations aren't supported. I can add that if you need it.
