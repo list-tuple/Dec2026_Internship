@@ -1,0 +1,38 @@
+The program takes a URL and optional flags, not free-text questions, so each "query" is a command. Run these from the `qa-crew` folder with your virtual environment active and API key set.
+
+**1. Login page**
+```bash
+python main.py https://the-internet.herokuapp.com/login --cases 6 --pages 1
+```
+This covers valid login, wrong username, wrong password and empty fields.
+
+**2. To-do app**
+```bash
+python main.py https://demo.playwright.dev/todomvc --cases 8 --pages 1 --headed
+```
+This covers adding, completing and filtering tasks, with the browser visible. Some controls only appear after a task is added, so check those selectors if tests fail.
+
+**3. E-commerce login**
+```bash
+python main.py https://www.saucedemo.com --cases 6 --pages 1
+```
+For the successful-login tests, first add the site's public demo credentials to `.env`:
+```
+APP_USERNAME=standard_user
+APP_PASSWORD=secret_sauce
+```
+Remove or change these before testing another app.
+
+**4. Product catalogue**
+```bash
+python main.py https://books.toscrape.com --cases 10 --pages 5
+```
+This covers category navigation, product details and pagination.
+
+**5. Multi-page shopping site**
+```bash
+python main.py https://automationexercise.com --cases 12 --pages 5
+```
+This may cover navigation, search and forms, depending on which pages the crawler reaches. Ads or pop-ups on the site could make some tests flaky.
+
+I haven't run the crew against these sites, so expect to review some failures. The pass/fail summary is in `output/<timestamp>/run_summary.txt`, and the detailed report is `report.html` in the same folder.
